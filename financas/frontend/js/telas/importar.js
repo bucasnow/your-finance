@@ -1,6 +1,6 @@
 import { api } from '../api.js';
 import { icon } from '../icons.js';
-import { catIcon, categoriaPorId, modal, ocupado, toast } from '../ui.js';
+import { catIcon, categoriaPorId, confirmar, modal, ocupado, toast } from '../ui.js';
 import { brl, ddmm, esc, mesAtual, money, nomeMes, somarMeses } from '../utils.js';
 
 const MAX_ARQUIVOS = 12;
@@ -293,6 +293,17 @@ export async function render(el, ctx) {
     $('#rv-voltar').addEventListener('click', () => { box.innerHTML = ''; $('#im-envio').hidden = false; });
 
     $('#rv-salvar').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      // Fatura com final de cartão lido mas sem cartão escolhido: as compras ficariam fora de qualquer fatura
+      const semCartao = lidosOk.filter((a) => a.final && !cartaoPorArquivo.get(a.nome)
+        && itens.some((i) => i.arquivo === a.nome && estado.get(i.id).incluir));
+      if (semCartao.length) {
+        const finais = [...new Set(semCartao.map((a) => a.final))].join(', ');
+        const ok = await confirmar('Importar sem cartão?',
+          `A fatura é do cartão final ${finais}, mas nenhum cartão foi escolhido. Sem cartão, as compras não entram em nenhuma fatura. Escolha ou crie o cartão antes de importar.`,
+          [{ valor: false, rotulo: 'Escolher o cartão' }, { valor: true, rotulo: 'Importar sem cartão mesmo' }]);
+        if (ok !== true) return;
+      }
       const escolhidos = itens.filter((i) => estado.get(i.id).incluir).map((i) => ({
         data: i.data, descricao: i.descricao, valor: i.valor, tipo: i.tipo,
         categoria_id: estado.get(i.id).categoria_id, categoria_sugerida: i.categoria_sugerida,
@@ -300,7 +311,6 @@ export async function render(el, ctx) {
         cartao_id: cartaoPorArquivo.get(i.arquivo) || null,
         fatura_mes: cartaoPorArquivo.get(i.arquivo) ? faturaPorArquivo.get(i.arquivo) || null : null,
       }));
-      const btn = e.currentTarget;
       ocupado(btn, true, 'Importando…');
       try {
         const r = await api.confirmarImportacao({ itens: escolhidos });
