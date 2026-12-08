@@ -13,6 +13,7 @@ const TELAS_APP = {
   '#/investimentos': () => import('./telas/investimentos.js'),
   '#/conta': () => import('./telas/conta.js'),
   '#/objetivos': () => import('./telas/objetivos.js'),
+  '#/simular': () => import('./telas/simular.js'),
 };
 
 const TELAS_ENTRADA = ['#/entrar', '#/cadastro', '#/esqueci', '#/redefinir', '#/2fa'];
@@ -27,7 +28,7 @@ const MENU = [
 
 const TITULOS = {
   '#/inicio': 'Início', '#/lancamentos': 'Lançamentos', '#/novo': 'Novo lançamento', '#/importar': 'Importar fatura',
-  '#/cartoes': 'Cartões', '#/investimentos': 'Investimentos', '#/objetivos': 'Objetivos', '#/conta': 'Minha conta',
+  '#/cartoes': 'Cartões', '#/investimentos': 'Investimentos', '#/objetivos': 'Objetivos', '#/conta': 'Minha conta', '#/simular': 'Simular compra',
 };
 
 const iniciais = (nome) => (nome || '?').trim().split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
@@ -68,6 +69,7 @@ function montarShell() {
           <span class="nav-indicador" aria-hidden="true"></span>
           ${MENU.map((n) => `<a href="${n.hash}" class="nav-item" data-hash="${n.hash}">${icon(n.ic, 20)}<span>${n.nome}</span></a>`).join('')}
           <div class="side-sep"></div>
+          <a href="#/simular" class="nav-item" data-hash="#/simular">${icon('simular', 20)}<span>Simular compra</span></a>
           <a href="#/importar" class="nav-item" data-hash="#/importar">${icon('importar', 20)}<span>Importar fatura</span></a>
           <a href="#/conta" class="nav-item" data-hash="#/conta">${icon('usuario', 20)}<span>Minha conta</span></a>
         </nav>

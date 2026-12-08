@@ -141,6 +141,7 @@ export const api = {
 
   // Dados
   lancamentosDaCategoria: (mes, visao, categoriaId) => req('GET', `/resumo/categoria?mes=${mes}&visao=${visao}&categoria_id=${categoriaId || 'sem'}`),
+  simulacao: () => req('GET', '/simulacao'),
   resumo: (mes, visao = 'caixa') => req('GET', `/resumo?mes=${mes}${visao === 'competencia' ? '&visao=competencia' : ''}`),
   lancamentos: (mes, visao = 'competencia') => req('GET', `/transacoes?mes=${mes}${visao === 'caixa' ? '&visao=caixa' : ''}`),
   mesesComLancamentos: () => req('GET', '/transacoes/meses'),

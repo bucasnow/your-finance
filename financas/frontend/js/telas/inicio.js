@@ -211,6 +211,10 @@ export async function render(el, ctx) {
           <span><span class="muted small">Guardado (investimentos)</span><strong>${r.patrimonio ? money(r.patrimonio) : 'Cadastrar reserva'}</strong>
             ${r.meses_de_reserva ? `<span class="muted small">≈ ${pct(r.meses_de_reserva, 1)} meses dos seus gastos</span>` : ''}</span>
         </a>
+        <a href="#/simular" class="mini">
+          <span class="cat-icon" style="background:#FBBF2422;color:#FBBF24">${icon('simular', 18)}</span>
+          <span><span class="muted small">Posso comprar?</span><strong>Simular uma compra</strong></span>
+        </a>
       </article>
     </section>
 
