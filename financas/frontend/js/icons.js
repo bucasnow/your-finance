@@ -42,6 +42,7 @@ const PATHS = {
   presente: 'M4 10h16v11H4zM2 7h20v3H2zM12 7v14M12 7c-1-3-5-4-5-1 0 1 2 1 5 1zM12 7c1-3 5-4 5-1 0 1-2 1-5 1z',
   viagem: 'M2 16l20-8-6 13-3-5zM13 16l-3 5',
   outros: 'M5 12h.01M12 12h.01M19 12h.01',
+  simular: 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01',
 };
 
 // Nomes usados nas categorias antigas do banco

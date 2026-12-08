@@ -184,3 +184,39 @@ function valueLabels(c, highlight) {
     }
   };
 }
+
+/** Linhas comparando séries (ex.: saldo com e sem uma compra); `linhaBase` marca o mínimo desejado. */
+export function linhasChart(canvas, { labels, series, linhaBase = 0 }) {
+  const c = base();
+  const cor = (k) => c[k] || k;
+  return make(canvas, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        ...series.map((s) => ({
+          label: s.nome, data: s.valores, borderColor: cor(s.cor), backgroundColor: cor(s.cor),
+          borderWidth: s.tracejado ? 2 : 3, borderDash: s.tracejado ? [6, 5] : [], tension: 0.3,
+          pointRadius: 0, pointHoverRadius: 5, fill: false,
+        })),
+        { label: linhaBase ? 'Mínimo' : 'Zero', data: labels.map(() => linhaBase), borderColor: c.neg + '88', borderWidth: 1,
+          borderDash: [2, 4], pointRadius: 0, pointHoverRadius: 0, fill: false },
+      ],
+    },
+    options: {
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      animation: { duration: 700 },
+      scales: {
+        x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { weight: '600' } } },
+        y: { grid: { color: c.line }, border: { display: false }, ticks: { color: c.muted, callback: (v) => compact(v) } },
+      },
+      plugins: {
+        legend: { display: true, position: 'bottom', labels: { color: c.muted, boxWidth: 10, boxHeight: 10, useBorderRadius: true, borderRadius: 3, font: { weight: '600' },
+          filter: (item) => item.datasetIndex < series.length } },
+        tooltip: { ...tooltip(c), displayColors: true, filter: (item) => item.datasetIndex < series.length,
+          callbacks: { label: (ctx) => `${ctx.dataset.label}: ${money(ctx.parsed.y)}` } },
+      },
+    },
+  });
+}
